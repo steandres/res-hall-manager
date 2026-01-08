@@ -2,6 +2,8 @@ import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
 import { clerkMiddleware, getAuth } from '@hono/clerk-auth'
 
+import { shouldBeUser } from './middleware/authMiddleware.js'
+
 const app = new Hono()
 app.use('*', clerkMiddleware())
 
@@ -13,17 +15,17 @@ app.get("/health", (c) => {
   });
 });
 
-app.get("/test", (c) => {
+app.get("/test", shouldBeUser, (c) => {
   const auth = getAuth(c)
 
   if (!auth?.userId) {
     return c.json({
-      message: 'You are not logged in.',
+      message: 'You are not logged in.', 
     })
   }
 
   return c.json({
-    message: 'Payment service is Authenticated!',
+    message: 'Payment service is Authenticated!', userId:c.get("userId")
   })
 });
 
