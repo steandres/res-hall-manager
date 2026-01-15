@@ -1,9 +1,10 @@
-/* import type { Product, Category } from "@repo/product-db";
-import z from "zod";
+ import type { Product, Category } from "@repo/product-db";
+/*import z from "zod";*/
 
+export type ProductsType = ProductType[]; 
 export type ProductType = Product;
 
-export type ProductsType = ProductType[]; */
+
 
 export type StripeProductType = {
   id: string;
@@ -89,14 +90,14 @@ export const ProductFormSchema = z
       path: ["images"],
     }
   );
+*/
+export type CategoryType = Product;
 
-export type CategoryType = Category;
-
-export const CategoryFormSchema = z.object({
+/* export const CategoryFormSchema = z.object({
   name: z
     .string({ message: "Name is Required!" })
     .min(1, { message: "Name is Required!" }),
   slug: z
     .string({ message: "Slug is Required!" })
     .min(1, { message: "Slug is Required!" }),
-}); */
+});  */
