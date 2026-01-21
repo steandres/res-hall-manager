@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Trendlama - Best Clothes",
-  description: "Trendlama is the best place to find the best clothes",
+  title: "Student Residence",
+  description: "UCEHome is the best place to find rooms for students of UCE",
 };
 
 export default function RootLayout({
