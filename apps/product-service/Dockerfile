@@ -7,15 +7,16 @@ WORKDIR /app
 # Activar pnpm
 RUN corepack enable
 
-# Copiamos archivos raíz necesarios para pnpm + turbo
+# Copiamos archivos de configuración del monorepo
 COPY package.json pnpm-lock.yaml turbo.json ./
 
-# Copiamos los package.json necesarios para resolver workspaces
-COPY apps/product-service/package.json apps/product-service/
-COPY packages/*/package.json packages/*/
+# Copiamos todo el workspace para que pnpm workspace funcione
+COPY apps apps
+COPY packages packages
 
-# Instalamos dependencias SOLO del product-service
+# Instalamos dependencias solo del product-service
 RUN pnpm install --filter product-service...
+
 
 # Copiamos el resto del código
 COPY . .
