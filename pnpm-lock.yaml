@@ -203,7 +203,7 @@ importers:
         specifier: ^5
         version: 5.9.2
 
-  apps/order-service:
+  apps/booking-service:
     dependencies:
       '@clerk/fastify':
         specifier: ^2.6.14
@@ -262,7 +262,7 @@ importers:
         specifier: ^5.8.3
         version: 5.9.3
 
-  apps/product-service:
+  apps/room-service:
     dependencies:
       '@clerk/express':
         specifier: ^1.7.62

@@ -1,16 +1,13 @@
 {
-  "name": "product-service",
+  "name": "room-service",
   "version": "1.0.0",
-  "description": "",
-  "main": "src/index.js",
   "type": "module",
   "scripts": {
     "dev": "pnpm dlx tsx --env-file=.env --watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
     "check-types": "tsc --noEmit"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "@clerk/express": "^1.7.62",
     "cors": "^2.8.5",
