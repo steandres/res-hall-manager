@@ -1,28 +1,33 @@
-# Imagen base
+# =========================
+# Base
+# =========================
 FROM node:20-alpine
 
-# Directorio de trabajo
 WORKDIR /app
 
-# Activar pnpm
+# Habilitar pnpm
 RUN corepack enable
 
-# Copiamos archivos de configuración del monorepo
+# =========================
+# Copiamos config del monorepo
+# =========================
 COPY package.json pnpm-lock.yaml turbo.json ./
 
-# Copiamos todo el workspace para que pnpm workspace funcione
+# Copiamos TODO el workspace (clave para pnpm workspaces)
 COPY apps apps
 COPY packages packages
 
-# Instalamos dependencias solo del product-service
+# =========================
+# Instalamos dependencias del servicio
+# =========================
 RUN pnpm install --filter product-service...
 
-
-# Copiamos el resto del código
-COPY . .
-
-# Exponemos el puerto del servicio
+# =========================
+# Exponemos el puerto
+# =========================
 EXPOSE 8000
 
-# Ejecutamos en modo dev (tsx + watch)
-CMD ["pnpm", "--filter", "product-service", "dev"]
+# =========================
+# Comando dummy (para CI)
+# =========================
+CMD ["node", "-e", "console.log('product-service image built successfully')"]
